@@ -40,33 +40,64 @@ using (var key = new XChaChaKey(keyBytes))
     var message = aeadCipher.Decrypt(cipherText, key, nonce);
 }
 ```
-## Using Additional Authenticated Data
 
-Overloads of Encrypt and Decrypt allow passing in Additional Authenticated Data to be used when computing the authentication tag:
+## Additional APIs
+
+### TryDecrypt
+
+`Decrypt` will throw a `CryptographicException` if the decryption fails. Instead, TryDecrypt will return true or false depending on whether the decryption succeeded:
+
 ```csharp
-byte[] Encrypt(
-    ReadOnlySpan<byte> message, 
-    XChaChaKey key, 
-    XChaChaNonce nonce, 
-    ReadOnlySpan<byte> additionalData);
+    ...
+    bool success = aeadCipher.TryDecrypt(cipherText, message, key, nonce);
+```
 
-void Encrypt(
-    ReadOnlySpan<byte> message,
-    Span<byte> ciphertext, 
-    XChaChaKey key, 
-    XChaChaNonce nonce, 
-    ReadOnlySpan<byte> additionalData);
+### Using a buffer
+Overloads of Encrypt/Decrypt/TryDecrypt allow passing in a buffer for the ciphertext/plaintext as demonstrated in the following examples:
 
-byte[] Decrypt(
-    ReadOnlySpan<byte> ciphertext, 
-    XChaChaKey key, 
-    XChaChaNonce nonce, 
-    ReadOnlySpan<byte> additionalData);
+#### Encryption
+```csharp
+using (var key = XChaChaKey.Generate())
+{
+    var aeadCipher = new XChaChaAeadCipher();
+    var nonce = XChaChaNonce.Generate();
+    var message = Encoding.UTF8.GetBytes("Test Message");
+    var cipherText = new byte[aeadCipher.GetCipherTextLength(message.Length)];
+    aeadCipher.Encrypt(message, cipherText, key, nonce);
+}
+```
 
-void Decrypt(
-    ReadOnlySpan<byte> ciphertext, 
-    Span<byte> message, 
-    XChaChaKey key, 
-    XChaChaNonce nonce, 
-    ReadOnlySpan<byte> additionalData);
+#### Decryption
+
+```csharp
+var keyBytes = Convert.FromBase64String("XPRT6QuYZDdytKM55WW+gnZklhaJBcDnOWi1kEI2we4=");
+var nonceBytes = Convert.FromBase64String("2eQuiE8Fy70rwlCAi5T2oVEj5MrwxJaT");
+var cipherText = Convert.FromBase64String("w2jUPkWL0PfvnNFM7xq4o9gcVKrMTkd6SsYhLQ==");
+using (var key = new XChaChaKey(keyBytes))
+{
+    var aeadCipher = new XChaChaAeadCipher();
+    var nonce = new XChaChaNonce(nonceBytes);
+    var message = new byte[aeadCipher.GetPlaintextLength(cipherText.Length)];
+    aeadCipher.Decrypt(cipherText, message, key, nonce);
+}
+```
+
+### Additional Authenticated Data
+
+Overloads of Encrypt/Decrypt/TryDecrypt allow passing Additional Authenticated Data to be used when computing the authentication tag:
+
+#### Encryption
+
+```csharp
+...
+var aad = Encoding.UTF8.GetBytes(DateTime.Now.ToString());
+var ciphertext = aeadCipher.Encrypt(message, key, nonce, aad);
+```
+
+#### Decryption
+
+```csharp
+...
+var aad = Encoding.UTF8.GetBytes(DateTime.Now.ToString());
+var message = aeadCipher.Decrypt(cipherText, key, nonce, aad);
 ```
