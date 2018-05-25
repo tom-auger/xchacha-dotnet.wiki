@@ -24,7 +24,7 @@ using (var key = XChaChaKey.Generate())
     var aeadCipher = new XChaChaAeadCipher();
     var nonce = XChaChaNonce.Generate();
     var message = Encoding.UTF8.GetBytes("Test Message");
-    var cipherText = aeadCipher.Encrypt(message, key, nonce);
+    var ciphertext = aeadCipher.Encrypt(message, key, nonce);
 }
 ```
 
@@ -32,12 +32,12 @@ using (var key = XChaChaKey.Generate())
 ```csharp
 var keyBytes = Convert.FromBase64String("XPRT6QuYZDdytKM55WW+gnZklhaJBcDnOWi1kEI2we4=");
 var nonceBytes = Convert.FromBase64String("2eQuiE8Fy70rwlCAi5T2oVEj5MrwxJaT");
-var cipherText = Convert.FromBase64String("w2jUPkWL0PfvnNFM7xq4o9gcVKrMTkd6SsYhLQ==");
+var ciphertext = Convert.FromBase64String("w2jUPkWL0PfvnNFM7xq4o9gcVKrMTkd6SsYhLQ==");
 using (var key = new XChaChaKey(keyBytes))
 {
     var aeadCipher = new XChaChaAeadCipher();
     var nonce = new XChaChaNonce(nonceBytes);
-    var message = aeadCipher.Decrypt(cipherText, key, nonce);
+    var message = aeadCipher.Decrypt(ciphertext, key, nonce);
 }
 ```
 
@@ -49,7 +49,7 @@ using (var key = new XChaChaKey(keyBytes))
 
 ```csharp
     ...
-    bool success = aeadCipher.TryDecrypt(cipherText, message, key, nonce);
+    bool success = aeadCipher.TryDecrypt(ciphertext, message, key, nonce);
 ```
 
 ### Using a buffer
@@ -62,8 +62,8 @@ using (var key = XChaChaKey.Generate())
     var aeadCipher = new XChaChaAeadCipher();
     var nonce = XChaChaNonce.Generate();
     var message = Encoding.UTF8.GetBytes("Test Message");
-    var cipherText = new byte[aeadCipher.GetCipherTextLength(message.Length)];
-    aeadCipher.Encrypt(message, cipherText, key, nonce);
+    var ciphertext = new byte[aeadCipher.GetCipherTextLength(message.Length)];
+    aeadCipher.Encrypt(message, ciphertext, key, nonce);
 }
 ```
 
@@ -72,13 +72,13 @@ using (var key = XChaChaKey.Generate())
 ```csharp
 var keyBytes = Convert.FromBase64String("XPRT6QuYZDdytKM55WW+gnZklhaJBcDnOWi1kEI2we4=");
 var nonceBytes = Convert.FromBase64String("2eQuiE8Fy70rwlCAi5T2oVEj5MrwxJaT");
-var cipherText = Convert.FromBase64String("w2jUPkWL0PfvnNFM7xq4o9gcVKrMTkd6SsYhLQ==");
+var ciphertext = Convert.FromBase64String("w2jUPkWL0PfvnNFM7xq4o9gcVKrMTkd6SsYhLQ==");
 using (var key = new XChaChaKey(keyBytes))
 {
     var aeadCipher = new XChaChaAeadCipher();
     var nonce = new XChaChaNonce(nonceBytes);
-    var message = new byte[aeadCipher.GetPlaintextLength(cipherText.Length)];
-    aeadCipher.Decrypt(cipherText, message, key, nonce);
+    var message = new byte[aeadCipher.GetPlaintextLength(ciphertext.Length)];
+    aeadCipher.Decrypt(ciphertext, message, key, nonce);
 }
 ```
 
@@ -99,5 +99,5 @@ var ciphertext = aeadCipher.Encrypt(message, key, nonce, aad);
 ```csharp
 ...
 var aad = Encoding.UTF8.GetBytes(DateTime.Now.ToString());
-var message = aeadCipher.Decrypt(cipherText, key, nonce, aad);
+var message = aeadCipher.Decrypt(ciphertext, key, nonce, aad);
 ```
