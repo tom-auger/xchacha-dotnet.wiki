@@ -1,5 +1,3 @@
-# XChaCha20-Poly1305 AEAD Construction
-
 ## Technical Details
 | Parameter | Value |
 | ----------|--------|
@@ -42,4 +40,33 @@ using (var key = new XChaChaKey(keyBytes))
     var message = aeadCipher.Decrypt(cipherText, key, nonce);
 }
 ```
+## Using Additional Authenticated Data
 
+Overloads of Encrypt and Decrypt allow passing in Additional Authenticated Data to be used when computing the authentication tag:
+```csharp
+byte[] Encrypt(
+    ReadOnlySpan<byte> message, 
+    XChaChaKey key, 
+    XChaChaNonce nonce, 
+    ReadOnlySpan<byte> additionalData);
+
+void Encrypt(
+    ReadOnlySpan<byte> message,
+    Span<byte> ciphertext, 
+    XChaChaKey key, 
+    XChaChaNonce nonce, 
+    ReadOnlySpan<byte> additionalData);
+
+byte[] Decrypt(
+    ReadOnlySpan<byte> ciphertext, 
+    XChaChaKey key, 
+    XChaChaNonce nonce, 
+    ReadOnlySpan<byte> additionalData);
+
+void Decrypt(
+    ReadOnlySpan<byte> ciphertext, 
+    Span<byte> message, 
+    XChaChaKey key, 
+    XChaChaNonce nonce, 
+    ReadOnlySpan<byte> additionalData);
+```
