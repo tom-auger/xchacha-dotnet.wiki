@@ -15,7 +15,7 @@ The `XChaChaAeadCipher` class wraps the `crypto_aead_xchacha20poly1305_ietf_*` f
 > As an alternative to counters, its large nonce size (192-bit) allows random nonces to be safely used.
 
 ## Example
-The following example demonstrates how to encrypt/decrypt a single message.
+The following example demonstrates how to encrypt/decrypt a single message:
 
 #### Encryption
 ```csharp
@@ -53,7 +53,7 @@ using (var key = new XChaChaKey(keyBytes))
 ```
 
 ### Using a buffer
-Overloads of Encrypt/Decrypt/TryDecrypt allow passing in a buffer for the ciphertext/plaintext as demonstrated in the following examples:
+Overloads of `Encrypt`/`Decrypt`/`TryDecrypt` allow passing in a buffer for the ciphertext/plaintext as demonstrated in the following examples:
 
 #### Encryption
 ```csharp
