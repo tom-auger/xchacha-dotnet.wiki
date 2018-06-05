@@ -8,7 +8,7 @@
 |Max Message Size|2^64-1 bytes|
 
 ## Description
-The `XChaChaSecretStream` class wraps the `crypto_secretstream_xchacha20poly1305_*` functions provided in libsodium. 
+The `XChaChaStream` class wraps the `crypto_secretstream_xchacha20poly1305_*` functions provided in libsodium. 
 The following description is taken from the [libsodium documentation](https://download.libsodium.org/doc/secret-key_cryptography/secretstream.html) [2018-05-30]:
 
 > This high-level API encrypts a sequence of messages, or a single message split into an arbitrary number of chunks, using a secret key, with the following properties:
