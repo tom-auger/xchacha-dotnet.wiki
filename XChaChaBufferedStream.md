@@ -48,7 +48,7 @@ using (var key = XChaChaKey.Generate())
 
 #### Decryption
 ```csharp
- var ciphertext = Convert.FromBase64String("LUPhpte9NZWHsCkGl9IPxG3RSMMoMKBMHdVz0Qh+10toTfioM5dku03qSDQWM4E9R5cqEd7tCCTGVfGCvcBk8zlGqEYhPnLG6rop7YIPepguSNAufhwb2xkdlqBP76zCz94c2w==");
+var ciphertext = Convert.FromBase64String("UrsvzsfvqdoNiavHDzJQDI9TDCbBIqXcnbPJz1bx47ZVTnjIE1wt5vrK5xJW9Q9uZ/P0i9wvL3AWxIw82S36DcWxKq/229egjv7eHouOGJciX7o=");
 var keyBytes = Convert.FromBase64String("v7ymK2liU1EX64LE/6lJYEA8uW9bjcbe3Y/TdjWQYQk=");
 using (var ciphertextStream = new MemoryStream(ciphertext))
 using (var key = new XChaChaKey(keyBytes))
@@ -75,14 +75,13 @@ using (var key = XChaChaKey.Generate())
 using (var encryptionStream = new XChaChaBufferedStream(outFileStream, key, EncryptionMode.Encrypt))
 {
     var buffer = new byte[128 * 1024];
-    bool eof;
+    int bytesRead;
 
     do
     {
-        var bytesRead = inFileStream.Read(buffer);
-        eof = inFileStream.Position == inFileStream.Length;
+        bytesRead = inFileStream.Read(buffer);
         encryptionStream.Write(buffer);
-    } while (!eof);
+    } while (bytesRead != 0);
 }
 ```
 
@@ -95,11 +94,13 @@ using (var key = new XChaChaKey(keyBytes))
 using (var decryptionStream = new XChaChaBufferedStream(inFileStream, key, EncryptionMode.Decrypt))
 {
     var buffer = new byte[128 * 1024];
+    int bytesRead;
+
     do
     {
-        var bytesRead = decryptionStream.Read(buffer);
+        bytesRead = decryptionStream.Read(buffer);
         outFileStream.Write(buffer, 0, bytesRead);
-    } while (inFileStream.Position != inFileStream.Length);
+    } while (bytesRead != 0);
 }
 ```
 
@@ -116,14 +117,13 @@ using (var encryptionStream = new XChaChaBufferedStream(outFileStream, key, Encr
 using (var compressionStream = new BrotliStream(encryptionStream, CompressionMode.Compress))
 {
     var buffer = new byte[8192];
-    bool eof;
+    int bytesRead;
 
     do
     {
-        var bytesRead = inFileStream.Read(buffer);
-        eof = inFileStream.Position == inFileStream.Length;
-        compressionStream.Write(bytesRead);
-    } while (!eof);
+        bytesRead = inFileStream.Read(buffer);
+        compressionStream.Write(buffer, 0, bytesRead);
+    } while (bytesRead != 0);
 }
 ```
 
@@ -137,11 +137,13 @@ using (var decryptionStream = new XChaChaBufferedStream(inFileStream, key, Encry
 using (var decompressionStream = new BrotliStream(decryptionStream, CompressionMode.Decompress))
 {
     var buffer = new byte[128 * 1024];
+    int bytesRead;
+
     do
     {
-        var bytesRead = decompressionStream.Read(buffer);
+        bytesRead = decompressionStream.Read(buffer);
         outFileStream.Write(buffer, 0, bytesRead);
-    } while (inFileStream.Position != inFileStream.Length);
+    } while (bytesRead != 0);
 }
 ```
 
