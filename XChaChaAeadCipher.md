@@ -8,7 +8,7 @@
 |Max Message Size|2^64-1 bytes|
 
 ## Description
-The `XChaChaAeadCipher` class wraps the `crypto_aead_xchacha20poly1305_ietf_*` functions provided in libsodium. The following description of the algorithm is taken from the [libsodium documentation](https://download.libsodium.org/doc/secret-key_cryptography/xchacha20-poly1305_construction.html):
+The `XChaChaAeadCipher` class wraps the `crypto_aead_xchacha20poly1305_ietf_*` functions provided in libsodium. The following description of the algorithm is taken from the [libsodium documentation](https://download.libsodium.org/doc/secret-key_cryptography/xchacha20-poly1305_construction.html) [2018-05-30]:
 
 > The XChaCha20-Poly1305 construction can safely encrypt a practically unlimited number of messages with the same key, without any practical limit to the size of a message (up to ~ 2^64 bytes).
 >
