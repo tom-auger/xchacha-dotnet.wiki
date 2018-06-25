@@ -47,7 +47,7 @@ If multiple blocks will be written to the stream then `Write` should be used for
 
 #### Decryption
 ```csharp
- var ciphertext = Convert.FromBase64String("LUPhpte9NZWHsCkGl9IPxG3RSMMoMKBMHdVz0Qh+10toTfioM5dku03qSDQWM4E9R5cqEd7tCCTGVfGCvcBk8zlGqEYhPnLG6rop7YIPepguSNAufhwb2xkdlqBP76zCz94c2w==");
+var ciphertext = Convert.FromBase64String("...");
 var keyBytes = Convert.FromBase64String("v7ymK2liU1EX64LE/6lJYEA8uW9bjcbe3Y/TdjWQYQk=");
 using (var ciphertextStream = new MemoryStream(ciphertext))
 using (var key = new XChaChaKey(keyBytes))

@@ -48,7 +48,7 @@ using (var key = XChaChaKey.Generate())
 
 #### Decryption
 ```csharp
-var ciphertext = Convert.FromBase64String("UrsvzsfvqdoNiavHDzJQDI9TDCbBIqXcnbPJz1bx47ZVTnjIE1wt5vrK5xJW9Q9uZ/P0i9wvL3AWxIw82S36DcWxKq/229egjv7eHouOGJciX7o=");
+var ciphertext = Convert.FromBase64String("...");
 var keyBytes = Convert.FromBase64String("v7ymK2liU1EX64LE/6lJYEA8uW9bjcbe3Y/TdjWQYQk=");
 using (var ciphertextStream = new MemoryStream(ciphertext))
 using (var key = new XChaChaKey(keyBytes))
